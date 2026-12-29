@@ -1,0 +1,20 @@
+{
+  "rule": "process.lookup",
+  "deny": [
+    "kill $(pgrep node)",
+    "kill \"$(pgrep -f server)\"",
+    "kill -TERM 12345 $(pgrep -f server)",
+    "kill -TERM $(lsof -ti :8000)",
+    "kill $(/usr/bin/pidof web)",
+    "kill -TERM $(fuser 8000/tcp)",
+    "kill -0 --timeout 1000 KILL $(pgrep worker)",
+    "kill -0 --signal=$(pgrep worker) 0",
+    "kill $( pgrep worker )"
+  ],
+  "pass": [
+    "lsof -i :3000",
+    "pgrep -a vite",
+    "kill '$(pgrep node)'",
+    "kill -TERM $(pgrepish worker)"
+  ]
+}

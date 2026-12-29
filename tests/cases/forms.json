@@ -1,0 +1,37 @@
+{
+  "rule": "process.fuser",
+  "deny": [
+    "fuser 2>/dev/null -k 8080/tcp",
+    "fuser 2>&1 -k 8080/tcp",
+    "cd example && fuser >/dev/null -k 8080/tcp",
+    "fuser -4k 8080/tcp",
+    "fuser -k6 8080/tcp",
+    "f'u'ser -'k' 8080/tcp",
+    "env -u FOO timeout -s TERM 5s sudo -u demo -- fuser -k 8080/tcp",
+    "bash -lc \"fuser -k $PORT/tcp\"",
+    "sh -c 'if true; then fuser -k 8080/tcp; fi'",
+    "printf '%s' \"$(fuser -k 8080/tcp)\"",
+    "xargs -n 1 fuser -k",
+    "find . -name '*.lock' -exec fuser -k {} +",
+    "fu\\\nser -k 8080/tcp",
+    "fuser -\\\nk 8080/tcp",
+    "fuser $'\\x2dk' 9090/tcp",
+    "fuser $'-\\153' 9090/tcp",
+    "eval 'fuser -k 8080/tcp'"
+  ],
+  "pass": [
+    "fuser 2>/dev/null 8080/tcp",
+    "fuser 8080/tcp > -k",
+    "printf '%s' 'fuser -k 8080/tcp' | cat",
+    "rg -n -- 'fuser -k' src",
+    "timeout 5s echo fuser -k 8080/tcp",
+    "sh -c 'echo fuser -k' example",
+    "xargs -n 1 printf 'fuser -k %s'",
+    "find . -name '*.lock' -exec echo fuser -k {} +",
+    "fu \\\nser -k 8080/tcp",
+    "fuser - \\\nk 8080/tcp",
+    "fuser '-\\k' 9090/tcp",
+    "fuser \"-\\k\" 9090/tcp",
+    "printf '%s' \"eval 'fuser -k 8080/tcp'\""
+  ]
+}

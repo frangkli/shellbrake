@@ -1,0 +1,19 @@
+{
+  "rule": "process.name",
+  "deny": [
+    "mise exec -- pkill worker",
+    "mise x node@22 -- timeout 5s killall worker",
+    "nix develop . --command pkill worker",
+    "nix shell nixpkgs#procps -c pkill worker",
+    "env -S 'pkill worker'",
+    "busybox killall worker"
+  ],
+  "pass": [
+    "mise exec -- echo pkill worker",
+    "mise run build -- pkill",
+    "nix develop --command printf '%s' pkill",
+    "nix eval --expr '\"pkill\"'",
+    "env -S 'echo pkill worker'",
+    "busybox echo killall worker"
+  ]
+}

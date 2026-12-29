@@ -1,0 +1,19 @@
+{
+  "rule": "process.lookup",
+  "deny": [
+    "pgrep worker | xargs kill",
+    "pgrep worker | xargs kill -0 -s KILL",
+    "pgrep -x worker | xargs -r kill",
+    "lsof -ti :8080 | xargs -n 1 kill -TERM",
+    "kill -- \"$(command pgrep -x worker)\"",
+    "kill $(env X=1 pidof worker)",
+    "kill -TERM `pidof worker`"
+  ],
+  "pass": [
+    "pgrep -x worker | xargs -r echo kill",
+    "pgrep -x worker | xargs -n 1 kill -0",
+    "kill -0 \"$(pgrep -x worker)\"",
+    "kill \"$(printf '%s' 2048)\"",
+    "printf '%s' 'pgrep worker | xargs kill'"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "rule": "process.name",
+  "deny": [
+    "exec -- pkill worker",
+    "env -C /tmp killall worker",
+    "nohup timeout 10s pkill worker",
+    "sudo --user demo pkill worker",
+    "bash -c 'xargs pkill'",
+    "cat <(pkill worker)",
+    "find . -execdir killall worker ';'"
+  ],
+  "pass": [
+    "command -v pkill",
+    "type -a killall",
+    "pkill --help",
+    "killall --version",
+    "printf 'sudo pkill worker'",
+    "bash -c 'command -v pkill'",
+    "bash script.sh -c 'pkill worker'",
+    "cat <<'DOC'\n$(pkill worker)\nDOC"
+  ]
+}

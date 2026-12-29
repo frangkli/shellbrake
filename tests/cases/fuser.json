@@ -1,0 +1,35 @@
+{
+  "rule": "process.fuser",
+  "deny": [
+    "fuser -k 0/tcp",
+    "fuser -k 3000/tcp",
+    "pkill -0 -- \"$(fuser -k 3000/tcp)\"",
+    "fuser -k -INT 0/tcp",
+    "fuser -n tcp -k 3000",
+    "fuser -sk 4000/tcp",
+    "fuser --kill 3000/tcp",
+    "fuser -v 8111/tcp -k",
+    "fuser -k \"$PORT\"/tcp",
+    "/run/current-system/sw/bin/fuser -k 3000/tcp",
+    "cd test && fuser -k 3000/tcp",
+    "bash -c \"fuser -k 3000/tcp\"",
+    "env X=1 fuser -k 3000/tcp",
+    "sudo fuser -k 3000/tcp",
+    "echo \"ok\"\nfuser -k 0/tcp",
+    "if test -f pid; then fuser -k 0/tcp; fi",
+    "timeout 5s fuser -k 0/tcp",
+    "env -u DEBUG fuser -k 0/tcp",
+    "fuser \"-k\" 0/tcp"
+  ],
+  "pass": [
+    "fuser 3000/tcp",
+    "fuser -v 0/tcp",
+    "echo \"fuser -k 0/tcp\"",
+    "git commit -m 'avoid fuser -k 3000/tcp in tests'",
+    "cat <<'EOF' > doc.md\nExamples of previous problems\nfuser -k 0/tcp\nEOF",
+    "printf '%s\\n' 'fuser -k 0/tcp'",
+    "python -c 'print(\"fuser -k 0/tcp\")'",
+    "command fuser -v 9000/tcp",
+    "fuser -v --namespace tcp 3000"
+  ]
+}
